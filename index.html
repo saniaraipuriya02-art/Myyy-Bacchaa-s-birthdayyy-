@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Surprise for Piyush ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffe4ec, #fff4e8);
+  font-family: Georgia, serif;
+  color: #873b55;
+  text-align: center;
+  padding: 25px 15px;
+}
+
+.card {
+  max-width: 430px;
+  margin: 45px auto;
+  padding: 30px 22px;
+  background: rgba(255,255,255,.9);
+  border-radius: 25px;
+  box-shadow: 0 10px 35px #d99aaa55;
+}
+
+h1 { color: #c34f75; }
+p { line-height: 1.8; }
+
+input {
+  width: 90%;
+  padding: 13px;
+  border: 1px solid #d99aaa;
+  border-radius: 12px;
+  margin: 12px 0;
+  font-size: 16px;
+  text-align: center;
+}
+
+button {
+  background: #c34f75;
+  color: white;
+  border: 0;
+  padding: 13px 22px;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.hidden { display: none; }
+
+.heart {
+  font-size: 35px;
+  animation: beat 1s infinite alternate;
+}
+
+@keyframes beat {
+  to { transform: scale(1.2); }
+}
+
+.footer {
+  font-size: 13px;
+  color: #b47b8c;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="lock">
+  <div class="heart">💗</div>
+  <h1>A little surprise!</h1>
+  <p>Someone has made something special for you.</p>
+  <p><b>Enter the secret date to continue...</b></p>
+  <input id="password" placeholder="DD Mon (e.g. 22 Feb)">
+  <br>
+  <button onclick="unlock()">Open my surprise 💌</button>
+  <p id="lockMessage"></p>
+</div>
+
+<div class="card hidden" id="quiz">
+  <h1>One little question! 💕</h1>
+  <p>When did you kiss your girlfriend for the first time?</p>
+  <input id="answer" placeholder="Enter the date">
+  <br>
+  <button onclick="checkAnswer()">Submit ❤️</button>
+  <p id="quizMessage"></p>
+</div>
+
+<div class="card hidden" id="birthday">
+  <div class="heart">❤️</div>
+  <h1>Happy Birthday, Piyush!</h1>
+  <h2>13 December 🎂</h2>
+
+  <p>
+    To my favourite person,<br>
+    I hope your birthday is as wonderful
+    as the happiness you bring into my life.
+  </p>
+
+  <p>
+    Some dates are just dates, but some become
+    beautiful memories forever.
+  </p>
+
+  <h2>30 November — Our little memory. 💗</h2>
+
+  <p>
+    May your days be filled with happiness,
+    success, laughter and everything your heart wishes for.
+  </p>
+
+  <p>
+    Thank you for being a special part of my world.
+    I hope this year brings you endless reasons to smile.
+  </p>
+
+  <div class="heart">I love you! 💌</div>
+  <p class="footer">Made with love, just for you.</p>
+</div>
+
+<script>
+function unlock() {
+  const value = document.getElementById("password").value
+    .trim().toLowerCase();
+
+  if (value === "22 feb" || value === "22 february") {
+    document.getElementById("lock").classList.add("hidden");
+    document.getElementById("quiz").classList.remove("hidden");
+  } else {
+    document.getElementById("lockMessage").textContent =
+      "Not quite! Try again ❤️";
+  }
+}
+
+function checkAnswer() {
+  const value = document.getElementById("answer").value
+    .trim().toLowerCase();
+
+  if (["30 november", "30 november 2026",
+       "30/11", "30/11/2026"].includes(value)) {
+    document.getElementById("quiz").classList.add("hidden");
+    document.getElementById("birthday").classList.remove("hidden");
+  } else {
+    document.getElementById("quizMessage").textContent =
+      "Think again... you know this date! ❤️";
+  }
+}
+</script>
+
+</body>
+</html>
